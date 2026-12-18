@@ -4,8 +4,9 @@ from datetime import datetime
 from enum import Enum
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, Enum as SAEnum, ForeignKey, Integer, String, Text, func
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PgUUID
+from sqlalchemy import DateTime, ForeignKey, Integer, Text, func
+from sqlalchemy import Enum as SAEnum
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.models.base import Base
@@ -35,7 +36,11 @@ class ChatMessage(Base):
     )
 
     role: Mapped[MessageRole] = mapped_column(
-        SAEnum(MessageRole, name="message_role", values_callable=lambda e: [m.value for m in e]),
+        SAEnum(
+            MessageRole,
+            name="message_role",
+            values_callable=lambda e: [m.value for m in e],
+        ),
         nullable=False,
     )
 
