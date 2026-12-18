@@ -8,26 +8,26 @@ They don't manage money themselves. Their product is research and access to thei
 
 ## How GrowMore makes money
 
-- Analysts each cover ~15 US public companies in a specific industry (semiconductors, retail, energy, etc.)
+- Analysts each cover ~15 Indian public companies in a specific industry (IT services, banking, energy, consumer, etc.)
 - They produce written research reports, financial models, and stock-level recommendations
 - Asset-management clients pay for the reports and for the right to call the analyst with questions
 - Reputation is everything — a single bad call dents the franchise
 
 ## How they add value
 
-- Their clients (portfolio managers at funds) don't have the bandwidth to read every 10-K, 10-Q, earnings transcript, and industry filing for the companies they invest in
+- Their clients (portfolio managers at funds) don't have the bandwidth to read every annual report, quarterly filing, earnings transcript, and industry filing for the companies they invest in
 - GrowMore's analysts have already done that reading and turned it into actionable summaries
 - The value is *condensation*: turning thousands of pages into a one-page thesis the PM can act on
 
 ## The problem
 
-Every GrowMore analyst spends roughly **half of every week** doing source-document intake — opening SEC filings, scanning for the sections they care about (risk factors, MD&A, business segments), copy-pasting passages, comparing year-over-year. Only after that intake work can they produce any original analysis.
+Every GrowMore analyst spends roughly **half of every week** doing source-document intake — opening annual reports, SEBI filings, and exchange disclosures, scanning for the sections they care about (risk factors, MD&A, business segments), copy-pasting passages, comparing year-over-year. Only after that intake work can they produce any original analysis.
 
 The intake work is:
 
 - Boring
 - Necessary (you can't analyze what you haven't read)
-- Repetitive across analysts (multiple analysts read the same Apple 10-K every January)
+- Repetitive across analysts (multiple analysts read the same Reliance Industries annual report every May)
 - The biggest single drag on analyst output
 
 Hiring more analysts doesn't fix it — the intake bottleneck scales linearly with coverage. They want to fix the bottleneck.
@@ -44,18 +44,18 @@ An internal chatbot — call it **Document Copilot** — where any GrowMore anal
 
 ## Example analyst questions
 
-The current sample corpus contains 10-K filings for Apple, Amazon, Alphabet, Microsoft, and NVIDIA across fiscal years 2021–2025. The bot should be able to handle questions like these with cited answers and underlying passages:
+The current sample corpus contains annual reports and exchange filings for Reliance Industries, TCS, HDFC Bank, Infosys, and ITC across fiscal years 2021–2025. The bot should be able to handle questions like these with cited answers and underlying passages:
 
-1. Across Apple's 2021–2025 10-Ks, how did the revenue mix between iPhone, Services, Mac, iPad, and Wearables change, and which category appears to have contributed most to any mix shift?
-2. For Amazon, compare AWS operating income and margin against North America and International from 2021–2025. In which years did AWS appear to fund losses or weaker profitability elsewhere?
-3. How did NVIDIA describe demand drivers, customer concentration, and supply constraints for its Data Center business from fiscal 2021 through fiscal 2025?
-4. Across Microsoft's 2021–2025 filings, what changed in the way the company describes Azure, AI infrastructure, and cloud capacity constraints?
-5. For Alphabet, how did Google Search, YouTube ads, Google Network, subscriptions/platforms/devices, and Google Cloud revenue trends differ across the available 10-Ks?
-6. Which of the five companies added, removed, or materially changed risk-factor language related to AI, cloud infrastructure, export controls, supply chain concentration, or regulation between 2021 and 2025?
-7. For Apple and NVIDIA, what do the filings say about supplier concentration or dependence on third-party manufacturing, and did the wording become more or less urgent over time?
-8. Compare capital expenditures and purchase commitments for Microsoft, Alphabet, Amazon, and NVIDIA. What do the filings imply about the scale and timing of AI/cloud infrastructure investment?
-9. For each company, summarize the most important geographic revenue exposures disclosed in the latest 10-K, then identify any year-over-year changes that could matter to an analyst.
-10. If an analyst asks whether the filings prove that generative AI improved margins for any of these companies, what evidence exists in the corpus, and where should the bot refuse to infer beyond the filings?
+1. Across Reliance Industries' 2021–2025 annual reports, how did the revenue mix between Reliance Jio, Reliance Retail, O2C (oil-to-chemicals), and Oil & Gas change, and which segment appears to have contributed most to any mix shift?
+2. For TCS, compare revenue growth and operating margin across verticals such as BFSI, Retail & CPG, Manufacturing, and Communications/Media/Technology from 2021–2025. In which years did one vertical appear to drag or outperform the others?
+3. How did HDFC Bank describe deposit growth, CASA trends, asset quality, and provisioning across fiscal 2021 through fiscal 2025?
+4. Across Infosys' 2021–2025 filings, what changed in the way the company describes digital transformation deals, cloud revenue, and large-deal wins?
+5. For ITC, how did revenue and segment profitability differ across FMCG (excluding cigarettes), Cigarettes, Paperboards & Packaging, Hotels, and Agri Business across the available annual reports?
+6. Which of the five companies added, removed, or materially changed risk-factor language related to data privacy, digital competition, supply chain concentration, ESG regulation, or financial sector regulation between 2021 and 2025?
+7. For Reliance Industries and Infosys, what do the filings say about customer concentration or dependence on key clients/partnerships, and did the wording become more or less urgent over time?
+8. Compare capital expenditures and investment commitments for Reliance Industries, TCS, HDFC Bank, and Infosys. What do the filings imply about the scale and timing of digital/telecom/banking infrastructure investment?
+9. For each company, summarize the most important geographic revenue exposures disclosed in the latest annual report, then identify any year-over-year changes that could matter to an analyst.
+10. If an analyst asks whether the filings prove that AI/digital transformation improved margins for any of these companies, what evidence exists in the corpus, and where should the bot refuse to infer beyond the filings?
 
 ## What "trust" means here
 
@@ -69,8 +69,8 @@ A wrong but confident answer is worse than no answer. Hallucinations kill the pr
 
 ## Constraints
 
-- Corpus: SEC filings (10-Ks and 10-Qs) for S&P 500 companies, 2020–2025
-- Source: SEC EDGAR (public domain)
+- Corpus: Annual reports, SEBI filings, and exchange disclosures (NSE/BSE) for NSE 500 companies, 2020–2025
+- Source: Company investor relations pages, BSE/NSE filings, and SEBI EDGAR-equivalent public disclosures
 - Users: ~40 GrowMore analysts, plus a few partners
 - Login: GrowMore email addresses (no SSO required)
 - Hosting: must run on a small/medium cloud footprint; GrowMore has no infra team
