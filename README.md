@@ -4,7 +4,7 @@ An internal AI chatbot that lets analysts query a corpus of documents in plain E
 
 ## The client
 
-**Driftwood Capital** — fictional independent investment research firm. Their analysts spend half their week reading 10-Ks and 10-Qs before they can produce any original analysis. Document Copilot eats that intake work so they can skip straight to insight.
+**GrowMore Capital** — fictional independent investment research firm. Their analysts spend half their week reading 10-Ks and 10-Qs before they can produce any original analysis. Document Copilot eats that intake work so they can skip straight to insight.
 
 Full brief: [docs/client-brief.md](docs/client-brief.md)
 
@@ -55,14 +55,14 @@ To be added during the build. Setup guides:
 - [Backend](docs/guides/backend-setup.md)
 - [Frontend](docs/guides/frontend-setup.md)
 
-## Sample SEC data
+## Sample NSE data
 
-Use the standalone downloader to fetch a small local 10-K sample from SEC EDGAR.
+Use the standalone downloader to fetch a small local annual-report sample from NSE India (top 10 Indian companies by market cap).
 Edit the params at the top of `data/download.py`, especially `USER_AGENT`, then run:
 
 ```bash
 uv run data/download.py
 ```
 
-By default this downloads the latest 5 10-K filings for AAPL, MSFT, NVDA, AMZN, and GOOGL into year folders under `data/downloads/` and writes a `manifest.json`.
+By default this downloads the latest 5 annual reports for each of the top 10 Indian companies by market cap into year folders under `data/downloads/` and writes a `manifest.json`.
 Downloaded files are gitignored; the `data/` folder itself stays in git for the script and notes.
