@@ -21,7 +21,7 @@ The critical path is **data model → ingestion → retrieval → LLM → citati
 
 - [x] Install toolchain: Python 3.12+, `uv`, Node 20+, `pnpm` (see [README](../README.md))
 - [x] Create Supabase project and collect credentials ([supabase-setup](guides/supabase-setup.md))
-- [] Create OpenAI API key (needed from Phase 6 onward)
+- [x] Create OpenAI API key (needed from Phase 6 onward)
 - [x] Set `USER_AGENT` in `data/download.py` and download sample 10-K corpus:
   ```bash
   uv run data/download.py
