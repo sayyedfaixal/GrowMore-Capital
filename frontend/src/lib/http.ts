@@ -30,6 +30,103 @@ async function parseBody(response: Response): Promise<unknown> {
   }
 }
 
+export interface StreamCallbacks {
+  onText: (text: string) => void
+  onFinish: () => void
+  onError: (error: Error) => void
+}
+
+async function readSSEChunk(
+  chunk: string,
+  callbacks: StreamCallbacks
+): Promise<void> {
+  const lines = chunk.split("\n")
+  for (const line of lines) {
+    if (!line.startsWith("data: ")) continue
+    const payload = line.slice(6)
+    if (payload === "[DONE]") continue
+    try {
+      const parsed = JSON.parse(payload) as {
+        type: string
+        text?: string
+      }
+      if (parsed.type === "text" && typeof parsed.text === "string") {
+        callbacks.onText(parsed.text)
+      } else if (parsed.type === "finish") {
+        callbacks.onFinish()
+      }
+    } catch {
+      // Ignore malformed SSE payloads.
+    }
+  }
+}
+
+export async function stream(
+  path: string,
+  body: unknown,
+  callbacks: StreamCallbacks,
+  signal?: AbortSignal
+): Promise<void> {
+  const url = `${API_BASE_URL}${path}`
+  const token = await getAccessToken()
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "text/event-stream",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  }
+
+  let response: Response
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+      signal,
+    })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Network error"
+    throw new ApiError(0, null, message, true)
+  }
+
+  if (!response.ok) {
+    const responseBody = await parseBody(response)
+    const message =
+      typeof responseBody === "object" &&
+      responseBody !== null &&
+      "detail" in responseBody
+        ? String(responseBody.detail)
+        : response.statusText
+    throw new ApiError(response.status, responseBody, message)
+  }
+
+  const reader = response.body?.getReader()
+  if (!reader) {
+    throw new ApiError(0, null, "No response body")
+  }
+
+  const decoder = new TextDecoder()
+  let buffer = ""
+
+  try {
+    while (!signal?.aborted) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+
+      const events = buffer.split("\n\n")
+      buffer = events.pop() || ""
+
+      for (const event of events) {
+        if (!event) continue
+        await readSSEChunk(event, callbacks)
+      }
+    }
+  } finally {
+    reader.releaseLock()
+  }
+}
+
 async function request<T>(
   method: string,
   path: string,
